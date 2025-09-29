@@ -1,0 +1,105 @@
+CORPORATE AUTHENTICATION + INVENTORY SYSTEM SETUP
+================================================
+
+🚀 QUICK SETUP (Recommended)
+============================
+
+1. **Start your web server** (WAMP/XAMPP/etc.)
+2. **Create database**: Open phpMyAdmin → Create database named 'inventory_system'
+3. **Import database**: Import the unified setup file:
+   → Import 'complete_setup.sql' (contains everything you need)
+4. **Test login**: Visit your site and login with default admin credentials
+5. **Change password**: Immediately change the default admin password
+
+📋 MANUAL SETUP
+================
+
+### Via phpMyAdmin:
+1. Open phpMyAdmin (http://localhost/phpmyadmin)
+2. Create new database: 'inventory_system'
+3. Select the database
+4. Go to Import tab
+5. Import 'schema.sql' first
+6. Import 'inventory_schema.sql' second
+7. Verify all tables are created successfully
+
+### Via Command Line:
+1. Open Command Prompt as Administrator
+2. Navigate to MySQL bin directory:
+   cd "C:\wamp64\bin\mysql\mysql8.0.32\bin" (adjust version)
+3. Connect to MySQL: mysql.exe -u root -p
+4. Create database: CREATE DATABASE inventory_system;
+5. Use database: USE inventory_system;
+6. Import authentication schema:
+   source C:/wamp64/www/sample/database/schema.sql;
+7. Import inventory schema:
+   source C:/wamp64/www/sample/database/inventory_schema.sql;
+
+⚙️ CONFIGURATION
+================
+
+Database Settings (config/database.php):
+- Host: localhost
+- Database: inventory_system
+- Username: root
+- Password: (your MySQL password)
+- Port: 3306
+
+🎯 WHAT'S INCLUDED
+==================
+
+✅ Authentication System:
+  • User management with roles
+  • Secure password hashing
+  • Session management
+  • CSRF protection
+  • Login attempt tracking
+
+✅ Inventory Management:
+  • Products with categories
+  • Multi-warehouse support
+  • Stock tracking & movements
+  • Suppliers management
+  • Purchase orders
+  • Real-time alerts
+  • Comprehensive reporting
+
+✅ Admin Features:
+  • User administration
+  • System monitoring
+  • Advanced inventory control
+  • Security oversight
+  • Business analytics
+
+🔐 DEFAULT ADMIN ACCOUNT
+========================
+
+After setup, use these credentials:
+- Email: admin@yourcompany.com
+- Password: Admin123!
+
+⚠️ IMPORTANT: Change these immediately after first login!
+
+🏁 FINAL STEPS
+==============
+
+1. ✅ Import both database schemas
+2. ✅ Configure database settings
+3. ✅ Run setup wizard OR create admin manually
+4. ✅ Login and change default password
+5. ✅ Configure system settings
+6. ✅ Add your inventory data
+7. ✅ Invite team members
+8. ✅ Set APP_DEBUG = false for production
+
+🆘 TROUBLESHOOTING
+==================
+
+If you encounter issues:
+• Check MySQL service is running
+• Verify database credentials
+• Ensure PHP extensions (PDO, PDO_MySQL) are enabled
+• Check file permissions (755 for folders, 644 for files)
+• Review error logs in your web server
+
+For detailed help, see README.md or visit the setup wizard.
