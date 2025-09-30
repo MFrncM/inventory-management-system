@@ -109,215 +109,266 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Profile - <?php echo APP_NAME; ?></title>
     
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/inventory-auth.css">
+    <link rel="stylesheet" href="assets/css/inventory-professional.css">
     
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="X-Frame-Options" content="DENY">
     <meta http-equiv="X-XSS-Protection" content="1; mode=block">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    
-    <style>
-        .profile-container {
-            min-height: 100vh;
-            background: var(--gray-50);
-            padding: var(--spacing-8) var(--spacing-4);
-        }
-        
-        .profile-content {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .profile-card {
-            background: var(--white);
-            border-radius: var(--radius-xl);
-            padding: var(--spacing-8);
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--gray-200);
-        }
-        
-        .profile-header {
-            text-align: center;
-            margin-bottom: var(--spacing-8);
-            padding-bottom: var(--spacing-6);
-            border-bottom: 1px solid var(--gray-200);
-        }
-        
-        .profile-avatar {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto var(--spacing-4);
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            font-size: var(--font-size-2xl);
-            font-weight: bold;
-        }
-        
-        .breadcrumb {
-            margin-bottom: var(--spacing-6);
-            color: var(--gray-600);
-            font-size: var(--font-size-sm);
-        }
-        
-        .breadcrumb a {
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-        
-        .breadcrumb a:hover {
-            text-decoration: underline;
-        }
-    </style>
 </head>
-<body class="authenticated">
-    <div class="profile-container">
-        <div class="profile-content">
-            <!-- Breadcrumb -->
-            <div class="breadcrumb">
-                <a href="dashboard.php">← Back to Dashboard</a> / Edit Profile
-            </div>
+<body class="inventory-dashboard">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg inventory-nav">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.php">
+                <i class="fas fa-boxes me-2"></i>Inventory System
+            </a>
             
-            <div class="profile-card fade-in">
-                <!-- Header -->
-                <div class="profile-header">
-                    <div class="profile-avatar">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.php">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.php">
+                            <i class="fas fa-box me-1"></i>Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.php">
+                            <i class="fas fa-tags me-1"></i>Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="suppliers.php">
+                            <i class="fas fa-truck me-1"></i>Suppliers
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar me-2" style="width: 32px; height: 32px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user" style="font-size: 14px;"></i>
+                            </div>
+                            <span><?php echo htmlspecialchars($currentUser['first_name'] . ' ' . $currentUser['last_name']); ?></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li class="dropdown-header">
+                                <div class="fw-bold"><?php echo htmlspecialchars($currentUser['first_name'] . ' ' . $currentUser['last_name']); ?></div>
+                                <small class="text-muted"><?php echo htmlspecialchars($currentUser['email']); ?></small>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item active" href="edit-profile.php"><i class="fas fa-user-edit me-2"></i>Edit Profile</a></li>
+                            <li><a class="dropdown-item" href="change-password.php"><i class="fas fa-key me-2"></i>Change Password</a></li>
+                            <li><a class="dropdown-item" href="account-activity.php"><i class="fas fa-history me-2"></i>Account Activity</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="logout.php"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="page-title">Edit Profile</h1>
+                    <p class="page-subtitle">Update your personal information and account details</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="profile-avatar-large" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: var(--radius-xl); display: inline-flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.5rem; font-weight: 700; box-shadow: var(--shadow-lg);">
                         <?php echo strtoupper(substr($currentUser['first_name'], 0, 1) . substr($currentUser['last_name'], 0, 1)); ?>
                     </div>
-                    <h1 style="font-size: var(--font-size-2xl); margin-bottom: var(--spacing-2); color: var(--gray-900);">
-                        Edit Profile
-                    </h1>
-                    <p style="color: var(--gray-600);">
-                        Update your personal information and account details
-                    </p>
                 </div>
-                
-                <!-- Success/Error Message -->
-                <?php if ($message): ?>
-                    <div class="alert alert-<?php echo $messageType; ?> fade-in">
-                        <span><?php echo $messageType === 'success' ? '✓' : '⚠️'; ?></span>
-                        <?php echo htmlspecialchars($message); ?>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <!-- Success/Error Message -->
+        <?php if ($message): ?>
+        <div class="alert alert-<?php echo $messageType === 'success' ? 'success' : 'danger'; ?> alert-dismissible fade show" role="alert">
+            <i class="fas fa-<?php echo $messageType === 'success' ? 'check-circle' : 'exclamation-triangle'; ?> me-2"></i>
+            <?php echo htmlspecialchars($message); ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <?php endif; ?>
+        
+        <div class="row">
+            <!-- Profile Form -->
+            <div class="col-lg-8">
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user-edit me-2"></i>Personal Information</h2>
                     </div>
-                <?php endif; ?>
-                
-                <!-- Profile Form -->
-                <form method="POST" novalidate>
-                    <!-- CSRF Token -->
-                    <input type="hidden" name="_token" value="<?php echo htmlspecialchars($csrfToken); ?>">
-                    
-                    <!-- Name Fields Row -->
-                    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
-                        <div class="form-group" style="flex: 1; margin-bottom: 0;">
-                            <label for="first_name" class="form-label">First Name</label>
-                            <input 
-                                type="text" 
-                                id="first_name" 
-                                name="first_name" 
-                                class="form-input" 
-                                value="<?php echo htmlspecialchars($currentUser['first_name']); ?>"
-                                required 
-                                autocomplete="given-name"
-                            >
+                    <div class="card-content">
+                        <form method="POST">
+                            <input type="hidden" name="_token" value="<?php echo $csrfToken; ?>">
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="first_name" class="form-label">First Name *</label>
+                                        <input 
+                                            type="text" 
+                                            id="first_name" 
+                                            name="first_name" 
+                                            class="form-control" 
+                                            value="<?php echo htmlspecialchars($currentUser['first_name']); ?>"
+                                            required
+                                        >
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="last_name" class="form-label">Last Name *</label>
+                                        <input 
+                                            type="text" 
+                                            id="last_name" 
+                                            name="last_name" 
+                                            class="form-control" 
+                                            value="<?php echo htmlspecialchars($currentUser['last_name']); ?>"
+                                            required
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    class="form-control" 
+                                    value="<?php echo htmlspecialchars($currentUser['email']); ?>"
+                                    required
+                                >
+                                <div class="form-text text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Note: Changing your email address may require re-verification
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Buttons -->
+                            <div class="d-flex justify-content-end gap-3 mt-4">
+                                <a href="dashboard.php" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Account Information Sidebar -->
+            <div class="col-lg-4">
+                <div class="card slide-up">
+                    <div class="card-header">
+                        <h2><i class="fas fa-info-circle me-2"></i>Account Information</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-2">Member Since</h6>
+                            <p class="mb-0"><?php echo date('F j, Y', strtotime($currentUser['created_at'])); ?></p>
                         </div>
                         
-                        <div class="form-group" style="flex: 1; margin-bottom: 0;">
-                            <label for="last_name" class="form-label">Last Name</label>
-                            <input 
-                                type="text" 
-                                id="last_name" 
-                                name="last_name" 
-                                class="form-input" 
-                                value="<?php echo htmlspecialchars($currentUser['last_name']); ?>"
-                                required 
-                                autocomplete="family-name"
-                            >
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-2">Last Login</h6>
+                            <p class="mb-0"><?php echo isset($currentUser['last_login']) && $currentUser['last_login'] ? date('M j, Y \a\t g:i A', strtotime($currentUser['last_login'])) : 'Never'; ?></p>
                         </div>
-                    </div>
-                    
-                    <!-- Email Field -->
-                    <div class="form-group">
-                        <label for="email" class="form-label">Email Address</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
-                            class="form-input" 
-                            value="<?php echo htmlspecialchars($currentUser['email']); ?>"
-                            required 
-                            autocomplete="email"
-                        >
-                        <div style="font-size: var(--font-size-xs); color: var(--gray-600); margin-top: var(--spacing-1);">
-                            Note: Changing your email address may require re-verification
+                        
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-2">Account Status</h6>
+                            <span class="badge badge-success">
+                                <i class="fas fa-check-circle me-1"></i>Active
+                            </span>
                         </div>
-                    </div>
-                    
-                    <!-- Account Information (Read-only) -->
-                    <div style="background: var(--gray-50); padding: var(--spacing-4); border-radius: var(--radius-lg); margin: var(--spacing-6) 0;">
-                        <h3 style="margin-bottom: var(--spacing-3); color: var(--gray-700); font-size: var(--font-size-base);">
-                            Account Information
-                        </h3>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-4); font-size: var(--font-size-sm);">
-                            <div>
-                                <strong style="color: var(--gray-700);">Member Since:</strong><br>
-                                <span style="color: var(--gray-600);">
-                                    <?php echo date('M j, Y', strtotime($currentUser['created_at'])); ?>
-                                </span>
-                            </div>
-                            <div>
-                                <strong style="color: var(--gray-700);">Last Login:</strong><br>
-                                <span style="color: var(--gray-600);">
-                                    <?php echo $currentUser['last_login'] ? date('M j, Y \a\t g:i A', strtotime($currentUser['last_login'])) : 'Never'; ?>
-                                </span>
-                            </div>
-                            <div>
-                                <strong style="color: var(--gray-700);">Account Status:</strong><br>
-                                <span style="color: var(--success-color);">Active</span>
-                            </div>
-                            <div>
-                                <strong style="color: var(--gray-700);">Email Status:</strong><br>
-                                <span style="color: var(--success-color);">Verified</span>
-                            </div>
+                        
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-2">Email Status</h6>
+                            <span class="badge badge-success">
+                                <i class="fas fa-shield-check me-1"></i>Verified
+                            </span>
                         </div>
-                    </div>
-                    
-                    <!-- Form Actions -->
-                    <div style="display: flex; gap: var(--spacing-4); justify-content: flex-end; margin-top: var(--spacing-8);">
-                        <a href="dashboard.php" class="btn btn-secondary">
-                            Cancel
-                        </a>
-                        <button type="submit" class="btn btn-primary">
-                            💾 Save Changes
-                        </button>
-                    </div>
-                </form>
-                
-                <!-- Additional Actions -->
-                <div style="margin-top: var(--spacing-8); padding-top: var(--spacing-6); border-top: 1px solid var(--gray-200);">
-                    <h3 style="margin-bottom: var(--spacing-4); color: var(--gray-700);">
-                        Additional Actions
-                    </h3>
-                    <div style="display: flex; gap: var(--spacing-4); flex-wrap: wrap;">
-                        <a href="change-password.php" class="btn btn-secondary">
-                            🔐 Change Password
-                        </a>
-                        <a href="account-activity.php" class="btn btn-secondary">
-                            📊 View Activity
-                        </a>
-                        <a href="download-data.php" class="btn btn-secondary">
-                            💾 Download Data
-                        </a>
+                        
+                        <hr>
+                        
+                        <!-- Quick Actions -->
+                        <h6 class="text-primary mb-3">Additional Actions</h6>
+                        <div class="d-flex flex-column gap-2">
+                            <a href="change-password.php" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-key me-2"></i>Change Password
+                            </a>
+                            <a href="account-activity.php" class="btn btn-outline-info btn-sm">
+                                <i class="fas fa-history me-2"></i>View Activity
+                            </a>
+                            <button onclick="downloadData()" class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-download me-2"></i>Download Data
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
     
-    <!-- JavaScript -->
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <script>
+        function downloadData() {
+            alert('Data download functionality will be available soon!');
+        }
+        
+        // Auto-focus first input
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('first_name').focus();
+            
+            // Setup navigation not ready notifications
+            const notReadyLinks = ['categories.php', 'suppliers.php', 'reports.php'];
+            notReadyLinks.forEach(link => {
+                const elements = document.querySelectorAll(`a[href="${link}"]`);
+                elements.forEach(el => {
+                    el.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('This feature is not yet available.');
+                    });
+                });
+            });
+        });
+    </script>
+</body>
     <script src="assets/js/auth.js"></script>
     
     <script>

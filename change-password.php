@@ -125,343 +125,376 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Change Password - <?php echo APP_NAME; ?></title>
     
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/inventory-auth.css">
+    <link rel="stylesheet" href="assets/css/inventory-professional.css">
     
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="X-Frame-Options" content="DENY">
     <meta http-equiv="X-XSS-Protection" content="1; mode=block">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    
-    <style>
-        .password-container {
-            min-height: 100vh;
-            background: var(--gray-50);
-            padding: var(--spacing-8) var(--spacing-4);
-        }
-        
-        .password-content {
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        
-        .password-card {
-            background: var(--white);
-            border-radius: var(--radius-xl);
-            padding: var(--spacing-8);
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--gray-200);
-        }
-        
-        .password-header {
-            text-align: center;
-            margin-bottom: var(--spacing-8);
-            padding-bottom: var(--spacing-6);
-            border-bottom: 1px solid var(--gray-200);
-        }
-        
-        .password-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto var(--spacing-4);
-            background: linear-gradient(135deg, var(--warning-color), #f59e0b);
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            font-size: var(--font-size-2xl);
-        }
-        
-        .breadcrumb {
-            margin-bottom: var(--spacing-6);
-            color: var(--gray-600);
-            font-size: var(--font-size-sm);
-        }
-        
-        .breadcrumb a {
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-        
-        .breadcrumb a:hover {
-            text-decoration: underline;
-        }
-        
-        .security-tips {
-            background: var(--info-light);
-            border: 1px solid var(--info-border);
-            border-radius: var(--radius-lg);
-            padding: var(--spacing-4);
-            margin: var(--spacing-6) 0;
-        }
-        
-        .security-tips h4 {
-            color: var(--info-color);
-            margin-bottom: var(--spacing-2);
-            font-size: var(--font-size-sm);
-        }
-        
-        .security-tips ul {
-            margin: 0;
-            padding-left: var(--spacing-4);
-            font-size: var(--font-size-xs);
-            color: var(--gray-700);
-        }
-        
-        .security-tips li {
-            margin-bottom: var(--spacing-1);
-        }
-    </style>
 </head>
-<body class="authenticated">
-    <div class="password-container">
-        <div class="password-content">
-            <!-- Breadcrumb -->
-            <div class="breadcrumb">
-                <a href="dashboard.php">← Back to Dashboard</a> / Change Password
-            </div>
+<body class="inventory-dashboard">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg inventory-nav">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.php">
+                <i class="fas fa-boxes me-2"></i>Inventory System
+            </a>
             
-            <div class="password-card fade-in">
-                <!-- Header -->
-                <div class="password-header">
-                    <div class="password-icon">
-                        🔐
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.php">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.php">
+                            <i class="fas fa-box me-1"></i>Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.php">
+                            <i class="fas fa-tags me-1"></i>Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="suppliers.php">
+                            <i class="fas fa-truck me-1"></i>Suppliers
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="user-avatar me-2" style="width: 32px; height: 32px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user" style="font-size: 14px;"></i>
+                            </div>
+                            <span><?php echo htmlspecialchars($currentUser['first_name'] . ' ' . $currentUser['last_name']); ?></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li class="dropdown-header">
+                                <div class="fw-bold"><?php echo htmlspecialchars($currentUser['first_name'] . ' ' . $currentUser['last_name']); ?></div>
+                                <small class="text-muted"><?php echo htmlspecialchars($currentUser['email']); ?></small>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="edit-profile.php"><i class="fas fa-user-edit me-2"></i>Edit Profile</a></li>
+                            <li><a class="dropdown-item active" href="change-password.php"><i class="fas fa-key me-2"></i>Change Password</a></li>
+                            <li><a class="dropdown-item" href="account-activity.php"><i class="fas fa-history me-2"></i>Account Activity</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="logout.php"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="page-title">Change Password</h1>
+                    <p class="page-subtitle">Update your account password for better security</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="security-icon" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--warning), #f59e0b); border-radius: var(--radius-xl); display: inline-flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.5rem; font-weight: 700; box-shadow: var(--shadow-lg);">
+                        <i class="fas fa-shield-alt"></i>
                     </div>
-                    <h1 style="font-size: var(--font-size-2xl); margin-bottom: var(--spacing-2); color: var(--gray-900);">
-                        Change Password
-                    </h1>
-                    <p style="color: var(--gray-600);">
-                        Update your account password for better security
-                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <!-- Success/Error Message -->
+        <?php if ($message): ?>
+        <div class="alert alert-<?php echo $messageType === 'success' ? 'success' : 'danger'; ?> alert-dismissible fade show" role="alert">
+            <i class="fas fa-<?php echo $messageType === 'success' ? 'check-circle' : 'exclamation-triangle'; ?> me-2"></i>
+            <?php echo htmlspecialchars($message); ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <?php endif; ?>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <h2><i class="fas fa-key me-2"></i>Update Password</h2>
+                    </div>
+                    <div class="card-content">
+                        <form method="POST" id="passwordForm">
+                            <input type="hidden" name="_token" value="<?php echo $csrfToken; ?>">
+                            
+                            <?php if (!defined('ALLOW_PASSWORD_CHANGE_WITHOUT_CURRENT') || !ALLOW_PASSWORD_CHANGE_WITHOUT_CURRENT): ?>
+                            <div class="form-group">
+                                <label for="current_password" class="form-label">Current Password *</label>
+                                <div class="input-group">
+                                    <input 
+                                        type="password" 
+                                        id="current_password" 
+                                        name="current_password" 
+                                        class="form-control" 
+                                        placeholder="Enter your current password"
+                                        required
+                                    >
+                                    <button 
+                                        type="button" 
+                                        class="btn btn-outline-secondary password-toggle" 
+                                        data-target="current_password"
+                                        title="Show password"
+                                    >
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <?php endif; ?>
+                            
+                            <div class="form-group">
+                                <label for="new_password" class="form-label">New Password *</label>
+                                <div class="input-group">
+                                    <input 
+                                        type="password" 
+                                        id="new_password" 
+                                        name="new_password" 
+                                        class="form-control" 
+                                        placeholder="Enter your new password"
+                                        required
+                                    >
+                                    <button 
+                                        type="button" 
+                                        class="btn btn-outline-secondary password-toggle" 
+                                        data-target="new_password"
+                                        title="Show password"
+                                    >
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button 
+                                        type="button" 
+                                        class="btn btn-outline-primary" 
+                                        onclick="generateSecurePassword()"
+                                        title="Generate secure password"
+                                    >
+                                        <i class="fas fa-magic"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirm_password" class="form-label">Confirm New Password *</label>
+                                <div class="input-group">
+                                    <input 
+                                        type="password" 
+                                        id="confirm_password" 
+                                        name="confirm_password" 
+                                        class="form-control" 
+                                        placeholder="Confirm your new password"
+                                        required
+                                    >
+                                    <button 
+                                        type="button" 
+                                        class="btn btn-outline-secondary password-toggle" 
+                                        data-target="confirm_password"
+                                        title="Show password"
+                                    >
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Buttons -->
+                            <div class="d-flex justify-content-end gap-3 mt-4">
+                                <a href="dashboard.php" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-shield-check me-2"></i>Change Password
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
                 
-                <!-- Success/Error Message -->
-                <?php if ($message): ?>
-                    <div class="alert alert-<?php echo $messageType; ?> fade-in">
-                        <span><?php echo $messageType === 'success' ? '✓' : '⚠️'; ?></span>
-                        <?php echo htmlspecialchars($message); ?>
+                <!-- Security Tips Card -->
+                <div class="card slide-up mt-4">
+                    <div class="card-header">
+                        <h2><i class="fas fa-shield-alt me-2 text-info"></i>Password Security Tips</h2>
                     </div>
-                <?php endif; ?>
-                
-                <!-- Password Change Form -->
-                <form method="POST" novalidate id="changePasswordForm">
-                    <!-- CSRF Token -->
-                    <input type="hidden" name="_token" value="<?php echo htmlspecialchars($csrfToken); ?>">
-                    
-                    <!-- Current Password -->
-                    <div class="form-group">
-                        <label for="current_password" class="form-label">Current Password</label>
-                        <div style="position: relative;">
-                            <input 
-                                type="password" 
-                                id="current_password" 
-                                name="current_password" 
-                                class="form-input" 
-                                placeholder="<?php echo (defined('ALLOW_PASSWORD_CHANGE_WITHOUT_CURRENT') && ALLOW_PASSWORD_CHANGE_WITHOUT_CURRENT) ? 'Disabled in debug mode' : 'Enter your current password'; ?>"
-                                <?php echo (defined('ALLOW_PASSWORD_CHANGE_WITHOUT_CURRENT') && ALLOW_PASSWORD_CHANGE_WITHOUT_CURRENT) ? '' : 'required'; ?>
-                                autocomplete="current-password"
-                                style="padding-right: 45px;"
-                            >
-                            <button 
-                                type="button" 
-                                class="password-toggle" 
-                                data-target="current_password"
-                                style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px;"
-                                title="Show password"
-                            >👁️</button>
+                    <div class="card-content">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-success mb-2"><i class="fas fa-check-circle me-1"></i>Strong Password Requirements</h6>
+                                <ul class="list-unstyled small text-muted">
+                                    <li><i class="fas fa-check text-success me-2"></i>Use at least 8 characters</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Include uppercase and lowercase letters</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Add numbers and special characters (@$!%*?&)</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Avoid using personal information</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Don't reuse passwords from other accounts</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="alert alert-warning">
+                                    <h6><i class="fas fa-exclamation-triangle me-1"></i>Security Notice</h6>
+                                    <p class="mb-0 small">After changing your password, you may need to log in again on other devices. This is normal security behavior to protect your account.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    
-                    <!-- New Password -->
-                    <div class="form-group">
-                        <label for="new_password" class="form-label">New Password</label>
-                        <div style="position: relative;">
-                            <input 
-                                type="password" 
-                                id="new_password" 
-                                name="new_password" 
-                                class="form-input" 
-                                placeholder="Enter your new password"
-                                required 
-                                autocomplete="new-password"
-                                style="padding-right: 45px;"
-                            >
-                            <button 
-                                type="button" 
-                                class="password-toggle" 
-                                data-target="new_password"
-                                style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px;"
-                                title="Show password"
-                            >👁️</button>
-                        </div>
-                        <!-- Password Strength Indicator -->
-                        <div id="password-strength" class="password-strength" style="display: none;">
-                            Password strength will appear here
-                        </div>
-                    </div>
-                    
-                    <!-- Confirm New Password -->
-                    <div class="form-group">
-                        <label for="confirm_password" class="form-label">Confirm New Password</label>
-                        <div style="position: relative;">
-                            <input 
-                                type="password" 
-                                id="confirm_password" 
-                                name="confirm_password" 
-                                class="form-input" 
-                                placeholder="Confirm your new password"
-                                required 
-                                autocomplete="new-password"
-                                style="padding-right: 45px;"
-                            >
-                            <button 
-                                type="button" 
-                                class="password-toggle" 
-                                data-target="confirm_password"
-                                style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px;"
-                                title="Show password"
-                            >👁️</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Security Tips -->
-                    <div class="security-tips">
-                        <h4>🛡️ Password Security Tips</h4>
-                        <ul>
-                            <li>Use at least <?php echo PASSWORD_MIN_LENGTH; ?> characters</li>
-                            <li>Include uppercase and lowercase letters</li>
-                            <li>Add numbers and special characters (@$!%*?&)</li>
-                            <li>Avoid using personal information</li>
-                            <li>Don't reuse passwords from other accounts</li>
-                        </ul>
-                    </div>
-                    
-                    <!-- Form Actions -->
-                    <div style="display: flex; gap: var(--spacing-4); justify-content: flex-end; margin-top: var(--spacing-8);">
-                        <a href="dashboard.php" class="btn btn-secondary">
-                            Cancel
-                        </a>
-                        <button type="submit" class="btn btn-primary">
-                            🔐 Change Password
-                        </button>
-                    </div>
-                </form>
-                
-                <!-- Security Information -->
-                <div style="margin-top: var(--spacing-8); padding-top: var(--spacing-6); border-top: 1px solid var(--gray-200); font-size: var(--font-size-xs); color: var(--gray-600);">
-                    <h4 style="color: var(--gray-700); margin-bottom: var(--spacing-2);">🔒 Security Notice</h4>
-                    <p>After changing your password, you may need to log in again on other devices. This is normal security behavior to protect your account.</p>
                 </div>
             </div>
         </div>
     </div>
     
-    <!-- JavaScript -->
-    <script src="assets/js/auth.js"></script>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const newPasswordField = document.getElementById('new_password');
-            const confirmPasswordField = document.getElementById('confirm_password');
-            const form = document.getElementById('changePasswordForm');
-            const ALLOW_NO_CURRENT = <?php echo (defined('ALLOW_PASSWORD_CHANGE_WITHOUT_CURRENT') && ALLOW_PASSWORD_CHANGE_WITHOUT_CURRENT) ? 'true' : 'false'; ?>;
-            
-            // Password strength checking
-            if (newPasswordField && window.authSystem) {
-                newPasswordField.addEventListener('input', function() {
-                    window.authSystem.checkPasswordStrength(this.value);
-                    
-                    // Also check confirm password if it has a value
-                    if (confirmPasswordField.value) {
-                        validatePasswordMatch();
-                    }
-                });
-            }
-            
-            // Confirm password validation
-            if (confirmPasswordField && window.authSystem) {
-                confirmPasswordField.addEventListener('input', validatePasswordMatch);
-            }
-            
-            function validatePasswordMatch() {
-                const newPassword = newPasswordField.value;
-                const confirmPassword = confirmPasswordField.value;
+        // Password toggle functionality
+        document.querySelectorAll('.password-toggle').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.dataset.target;
+                const targetInput = document.getElementById(targetId);
+                const icon = this.querySelector('i');
                 
-                // Clear previous validation
-                window.authSystem.clearFieldErrors(confirmPasswordField);
-                
-                if (confirmPassword && newPassword !== confirmPassword) {
-                    window.authSystem.showFieldError(confirmPasswordField, 'Passwords do not match');
-                } else if (confirmPassword) {
-                    window.authSystem.showFieldSuccess(confirmPasswordField);
-                }
-            }
-            
-            // Form submission validation
-            form.addEventListener('submit', function(e) {
-                const newPassword = newPasswordField.value;
-                const confirmPassword = confirmPasswordField.value;
-                const currentPassword = document.getElementById('current_password').value;
-                
-                if (!ALLOW_NO_CURRENT && !currentPassword) {
-                    e.preventDefault();
-                    window.authSystem.showFieldError(document.getElementById('current_password'), 'Current password is required');
-                    return false;
-                }
-                
-                if (newPassword.length < <?php echo PASSWORD_MIN_LENGTH; ?>) {
-                    e.preventDefault();
-                    window.authSystem.showFieldError(newPasswordField, 'New password must be at least <?php echo PASSWORD_MIN_LENGTH; ?> characters long');
-                    return false;
-                }
-                
-                if (newPassword !== confirmPassword) {
-                    e.preventDefault();
-                    window.authSystem.showFieldError(confirmPasswordField, 'Passwords do not match');
-                    return false;
-                }
-                
-                if (currentPassword === newPassword) {
-                    e.preventDefault();
-                    window.authSystem.showFieldError(newPasswordField, 'New password must be different from current password');
-                    return false;
+                if (targetInput.type === 'password') {
+                    targetInput.type = 'text';
+                    icon.className = 'fas fa-eye-slash';
+                    this.title = 'Hide password';
+                } else {
+                    targetInput.type = 'password';
+                    icon.className = 'fas fa-eye';
+                    this.title = 'Show password';
                 }
             });
+        });
+        
+        // Generate secure password
+        function generateSecurePassword() {
+            const length = 12;
+            const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+            const numbers = '0123456789';
+            const symbols = '@$!%*?&';
             
-            // Add password generator button
+            let password = '';
+            
+            // Ensure at least one character from each category
+            password += uppercase[Math.floor(Math.random() * uppercase.length)];
+            password += lowercase[Math.floor(Math.random() * lowercase.length)];
+            password += numbers[Math.floor(Math.random() * numbers.length)];
+            password += symbols[Math.floor(Math.random() * symbols.length)];
+            
+            // Fill the rest randomly
+            const allChars = uppercase + lowercase + numbers + symbols;
+            for (let i = password.length; i < length; i++) {
+                password += allChars[Math.floor(Math.random() * allChars.length)];
+            }
+            
+            // Shuffle the password
+            password = password.split('').sort(() => 0.5 - Math.random()).join('');
+            
+            // Set the generated password
+            const newPasswordInput = document.getElementById('new_password');
+            const confirmPasswordInput = document.getElementById('confirm_password');
+            
+            newPasswordInput.value = password;
+            confirmPasswordInput.value = password;
+            
+            // Show the password temporarily
+            newPasswordInput.type = 'text';
+            confirmPasswordInput.type = 'text';
+            
+            // Update toggle buttons
+            document.querySelectorAll('.password-toggle').forEach(btn => {
+                const icon = btn.querySelector('i');
+                icon.className = 'fas fa-eye-slash';
+                btn.title = 'Hide password';
+            });
+            
+            // Hide after 3 seconds
             setTimeout(() => {
-                const generateBtn = document.createElement('button');
-                generateBtn.type = 'button';
-                generateBtn.className = 'text-primary text-xs cursor-pointer';
-                generateBtn.style.background = 'none';
-                generateBtn.style.border = 'none';
-                generateBtn.style.padding = '0';
-                generateBtn.style.marginTop = '0.25rem';
-                generateBtn.textContent = '🎲 Generate secure password';
-                generateBtn.onclick = () => {
-                    if (typeof AuthUtils !== 'undefined') {
-                        const newPassword = AuthUtils.generatePassword(12);
-                        newPasswordField.value = newPassword;
-                        confirmPasswordField.value = newPassword;
-                        
-                        // Trigger validations
-                        newPasswordField.dispatchEvent(new Event('input'));
-                        confirmPasswordField.dispatchEvent(new Event('input'));
-                        
-                        // Show passwords temporarily
-                        newPasswordField.type = 'text';
-                        confirmPasswordField.type = 'text';
-                        setTimeout(() => {
-                            newPasswordField.type = 'password';
-                            confirmPasswordField.type = 'password';
-                        }, 5000);
-                    }
-                };
-                
-                newPasswordField.parentNode.appendChild(generateBtn);
-            }, 500);
+                newPasswordInput.type = 'password';
+                confirmPasswordInput.type = 'password';
+                document.querySelectorAll('.password-toggle').forEach(btn => {
+                    const icon = btn.querySelector('i');
+                    icon.className = 'fas fa-eye';
+                    btn.title = 'Show password';
+                });
+            }, 3000);
+            
+            alert('Secure password generated and filled in both fields!');
+        }
+        
+        // Password validation
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            const newPassword = document.getElementById('new_password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            
+            if (newPassword !== confirmPassword) {
+                e.preventDefault();
+                alert('New passwords do not match!');
+                return false;
+            }
+            
+            if (newPassword.length < 8) {
+                e.preventDefault();
+                alert('Password must be at least 8 characters long!');
+                return false;
+            }
+            
+            // Basic password strength check
+            const hasUpper = /[A-Z]/.test(newPassword);
+            const hasLower = /[a-z]/.test(newPassword);
+            const hasNumber = /\d/.test(newPassword);
+            const hasSpecial = /[@$!%*?&]/.test(newPassword);
+            
+            if (!hasUpper || !hasLower || !hasNumber || !hasSpecial) {
+                const confirm = window.confirm('Your password is weak. It should contain uppercase, lowercase, numbers, and special characters. Continue anyway?');
+                if (!confirm) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+        
+        // Auto-focus first input
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstInput = document.querySelector('input[type="password"]');
+            if (firstInput) {
+                firstInput.focus();
+            }
+            
+            // Setup navigation not ready notifications
+            const notReadyLinks = ['categories.php', 'suppliers.php', 'reports.php'];
+            notReadyLinks.forEach(link => {
+                const elements = document.querySelectorAll(`a[href="${link}"]`);
+                elements.forEach(el => {
+                    el.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('This feature is not yet available.');
+                    });
+                });
+            });
         });
     </script>
 </body>

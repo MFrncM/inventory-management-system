@@ -182,11 +182,16 @@ function getStockStatus($current, $min) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Products - Inventory System</title>
     
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
     <!-- Stylesheets -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="assets/css/inventory.css" rel="stylesheet">
+    <link href="assets/css/inventory-professional.css" rel="stylesheet">
     <link href="assets/css/datatables-custom.css" rel="stylesheet">
 </head>
 <body class="inventory-dashboard">
@@ -273,16 +278,24 @@ function getStockStatus($current, $min) {
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <div class="container-fluid">
-        <div class="page-header">
-            <div class="container">
-                <h1 class="page-title">Products Management</h1>
-                <p class="page-subtitle">Manage your inventory products</p>
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="page-title">Products Management</h1>
+                    <p class="page-subtitle">Manage your inventory products and track stock levels</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-primary btn-lg" onclick="showAddProductModal()">
+                        <i class="fas fa-plus me-2"></i>Add New Product
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-    
+
+    <!-- Main Content -->
     <div class="container mt-4">
         <div class="row">
             <div class="col-12">
@@ -294,17 +307,21 @@ function getStockStatus($current, $min) {
                 <?php endif; ?>
 
                 <!-- Products Table -->
-                <div class="card">
-                    <div class="card-header">
-                        <h2><i class="fas fa-box"></i> Product Catalog (<?php echo count($products); ?> items)</h2>
-                        <div class="card-actions">
-                            <button class="btn btn-primary" onclick="showAddProductModal()">
-                                <i class="fas fa-plus"></i> Add Product
-                            </button>
+                <div class="data-table-container fade-in">
+                    <div class="table-header">
+                        <h2 class="table-title">
+                            <i class="fas fa-box text-primary me-2"></i>Product Catalog (<?php echo count($products); ?> items)
+                        </h2>
+                        <div class="d-flex gap-3 align-items-center">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-primary btn-sm active" onclick="filterProducts('all')">All</button>
+                                <button type="button" class="btn btn-outline-success btn-sm" onclick="filterProducts('in-stock')">In Stock</button>
+                                <button type="button" class="btn btn-outline-warning btn-sm" onclick="filterProducts('low-stock')">Low Stock</button>
+                                <button type="button" class="btn btn-outline-danger btn-sm" onclick="filterProducts('out-of-stock')">Out of Stock</button>
+                            </div>
                         </div>
                     </div>
-                    <div class="card-content">
-                        <div class="table-responsive">
+                    <div class="table-responsive">
                             <table id="productsTable" class="inventory-table">
                                 <thead>
                                     <tr>
@@ -329,7 +346,7 @@ function getStockStatus($current, $min) {
                                         <?php foreach ($products as $product): 
                                             $stockStatus = getStockStatus($product['current_stock'], $product['min_stock_level']);
                                         ?>
-                                            <tr>
+                                            <tr class="product-row" data-stock-status="<?php echo $stockStatus['status']; ?>">
                                                 <td>
                                                     <div class="product-info">
                                                         <strong><?php echo htmlspecialchars($product['name']); ?></strong>
@@ -748,6 +765,24 @@ function getStockStatus($current, $min) {
             }
         }
         
+        function filterProducts(status) {
+            const rows = document.querySelectorAll('.product-row');
+            const buttons = document.querySelectorAll('.btn-group button');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Show/hide rows
+            rows.forEach(row => {
+                if (status === 'all' || row.dataset.stockStatus === status) {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
         function closeModal(modalId) {
             document.getElementById(modalId).style.display = 'none';
         }
@@ -798,11 +833,19 @@ function getStockStatus($current, $min) {
             });
         });
         
-        // Setup "not available yet" notifications
-        // Navigation links that don't have pages yet
-        makeNavNotReady('a[href="categories.php"]', 'Categories');
-        makeNavNotReady('a[href="suppliers.php"]', 'Suppliers');
-        makeNavNotReady('a[href="reports.php"]', 'Reports');
+        // Setup "not available yet" notifications for navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const notReadyLinks = ['categories.php', 'suppliers.php', 'reports.php'];
+            notReadyLinks.forEach(link => {
+                const elements = document.querySelectorAll(`a[href="${link}"]`);
+                elements.forEach(el => {
+                    el.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('This feature is not yet available.');
+                    });
+                });
+            });
+        });
         
         // Ensure navbar displays correctly on desktop
         document.addEventListener('DOMContentLoaded', function() {
