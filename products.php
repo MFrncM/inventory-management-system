@@ -1,9 +1,9 @@
 <?php
 /**
  * Products Management Page
- * Corporate Inventory System
+ * Inventory System
  * 
- * @author Your Company
+ * @author Inventory System
  * @version 1.0.0
  */
 
@@ -180,7 +180,7 @@ function getStockStatus($current, $min) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products - Corporate Inventory</title>
+    <title>Products - Inventory System</title>
     
     <!-- Stylesheets -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -194,7 +194,7 @@ function getStockStatus($current, $min) {
     <nav class="navbar navbar-expand-lg inventory-nav">
         <div class="container">
             <a class="navbar-brand" href="dashboard.php">
-                <i class="fas fa-boxes me-2"></i>Corporate Inventory System
+                <i class="fas fa-boxes me-2"></i>Inventory System
             </a>
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -274,13 +274,18 @@ function getStockStatus($current, $min) {
     </nav>
 
     <!-- Main Content -->
+    <div class="container-fluid">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">Products Management</h1>
+                <p class="page-subtitle">Manage your inventory products</p>
+            </div>
+        </div>
+    </div>
+    
     <div class="container mt-4">
         <div class="row">
             <div class="col-12">
-                <div class="dashboard-header mb-4">
-                    <h1 class="dashboard-title">Products Management</h1>
-                    <p class="dashboard-subtitle">Manage your inventory products</p>
-                </div>
 
                 <?php if ($message): ?>
                     <div class="alert alert-<?php echo $messageType; ?>">
@@ -350,18 +355,20 @@ function getStockStatus($current, $min) {
                                                         <button class="btn btn-sm btn-primary" onclick="editProduct(<?php echo $product['id']; ?>)" title="Edit Product">
                                                             <i class="fas fa-edit"></i>
                                                         </button>
-                                                        <button class="btn btn-sm btn-success" onclick="adjustStock(<?php echo $product['id']; ?>, 'IN')" title="Add Stock">
+                                                        <button class="btn btn-sm btn-success" onclick="adjustStock(<?php echo $product['id']; ?>)" title="Stock In">
                                                             <i class="fas fa-plus"></i>
                                                         </button>
-                                                        <button class="btn btn-sm btn-warning" onclick="adjustStock(<?php echo $product['id']; ?>, 'OUT')" title="Remove Stock">
+                                                        <button class="btn btn-sm btn-warning" onclick="adjustStock(<?php echo $product['id']; ?>, 'OUT')" title="Stock Out">
                                                             <i class="fas fa-minus"></i>
                                                         </button>
-                                                        <button class="btn btn-sm btn-secondary" onclick="adjustStock(<?php echo $product['id']; ?>, 'ADJUSTMENT')" title="Adjust Stock">
-                                                            <i class="fas fa-cog"></i>
+                                                        <button class="btn btn-sm btn-secondary" onclick="adjustStock(<?php echo $product['id']; ?>, 'ADJUSTMENT')" title="Stock Adjustment">
+                                                            <i class="fas fa-cogs"></i>
                                                         </button>
+                                                        <?php if ($user->isAdmin()): ?>
                                                         <button class="btn btn-sm btn-danger" onclick="deleteProduct(<?php echo $product['id']; ?>)" title="Delete Product">
                                                             <i class="fas fa-trash"></i>
                                                         </button>
+                                                        <?php endif; ?>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -761,6 +768,7 @@ function getStockStatus($current, $min) {
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
     <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/products.js"></script>
     
     <script>
         // Initialize DataTables

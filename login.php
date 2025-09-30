@@ -1,9 +1,9 @@
 <?php
 /**
  * Login Page
- * Corporate Authentication System
+ * Inventory System
  * 
- * @author Your Company
+ * @author Inventory System
  * @version 1.0.0
  */
 
@@ -52,10 +52,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_SERVER['HTTP_X_REQUESTED_W
     <title>Login - <?php echo APP_NAME; ?></title>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/corporate-auth.css">
+    <link rel="stylesheet" href="assets/css/inventory-auth.css">
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Secure login to <?php echo APP_NAME; ?> - Corporate Authentication System">
+    <meta name="description" content="Secure login to <?php echo APP_NAME; ?> - Inventory Management System">
     <meta name="robots" content="noindex, nofollow">
     
     <!-- Security Headers -->
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_SERVER['HTTP_X_REQUESTED_W
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     
     <!-- Preload critical assets -->
-    <link rel="preload" href="assets/css/corporate-auth.css" as="style">
+    <link rel="preload" href="assets/css/inventory-auth.css" as="style">
     <link rel="preload" href="assets/js/auth.js" as="script">
 </head>
 <body class="auth-page">
@@ -74,10 +74,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_SERVER['HTTP_X_REQUESTED_W
             <!-- Header -->
             <div class="auth-header">
                 <div class="auth-logo">
-                    🏢
+                    📦
                 </div>
                 <h1 class="auth-title">Welcome Back</h1>
-                <p class="auth-subtitle">Sign in to your account to continue</p>
+                <p class="auth-subtitle">Sign in to access your inventory system</p>
             </div>
             
             <!-- Error Message (fallback for non-AJAX) -->
@@ -208,7 +208,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_SERVER['HTTP_X_REQUESTED_W
                 demoBtn.textContent = '🔧 Use Demo Credentials (Admin)';
                 demoBtn.style.fontSize = '0.875rem';
                 demoBtn.onclick = () => {
-                    document.getElementById('email').value = 'admin@yourcompany.com';
+                    document.getElementById('email').value = 'admin@inventory-system.com';
                     document.getElementById('password').value = 'Admin123!';
                 };
                 

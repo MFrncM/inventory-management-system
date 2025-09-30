@@ -1,9 +1,9 @@
 <?php
 /**
  * AJAX Login Handler
- * Corporate Authentication System
+ * Inventory System
  * 
- * @author Your Company
+ * @author Inventory System
  * @version 1.0.0
  */
 

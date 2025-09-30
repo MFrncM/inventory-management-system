@@ -1,9 +1,9 @@
 <?php
 /**
  * Admin User Management Page
- * Corporate Inventory System
+ * Inventory System
  * 
- * @author Your Company
+ * @author Inventory System
  * @version 1.0.0
  */
 
@@ -92,7 +92,7 @@ function formatDate($dateString) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Management - Corporate Inventory System</title>
+    <title>User Management - Inventory System</title>
     
     <!-- Stylesheets -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -106,7 +106,7 @@ function formatDate($dateString) {
     <nav class="navbar navbar-expand-lg inventory-nav">
         <div class="container">
             <a class="navbar-brand" href="dashboard.php">
-                <i class="fas fa-boxes me-2"></i>Corporate Inventory System
+                <i class="fas fa-boxes me-2"></i>Inventory System
             </a>
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -167,25 +167,27 @@ function formatDate($dateString) {
         </div>
     </nav>
 
-    <!-- Dashboard Header -->
-    <div class="dashboard-header">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <h1 class="dashboard-title fade-in">User Management</h1>
-                    <p class="dashboard-subtitle">Manage user accounts and permissions</p>
-                </div>
-                <div class="col-md-4 text-md-end">
-                    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#createUserModal">
-                        <i class="fas fa-plus me-2"></i>Add User
-                    </button>
+    <!-- Page Header -->
+    <div class="container-fluid">
+        <div class="page-header">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="page-title">User Management</h1>
+                        <p class="page-subtitle">Manage user accounts and permissions</p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#createUserModal">
+                            <i class="fas fa-plus me-2"></i>Add User
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Main Content -->
-    <div class="container">
+    <div class="container mt-4">
         <!-- Alert Messages -->
         <?php if (!empty($message)): ?>
         <div class="alert alert-<?php echo $messageType; ?> alert-dismissible fade show" role="alert">

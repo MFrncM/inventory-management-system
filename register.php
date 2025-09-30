@@ -1,9 +1,9 @@
 <?php
 /**
  * Registration Page
- * Corporate Authentication System
+ * Inventory System
  * 
- * @author Your Company
+ * @author Inventory System
  * @version 1.0.0
  */
 
@@ -54,10 +54,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_SERVER['HTTP_X_REQUESTED_W
     <title>Register - <?php echo APP_NAME; ?></title>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/corporate-auth.css">
+    <link rel="stylesheet" href="assets/css/inventory-auth.css">
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Create your account for <?php echo APP_NAME; ?> - Corporate Authentication System">
+    <meta name="description" content="Create your account for <?php echo APP_NAME; ?> - Inventory Management System">
     <meta name="robots" content="noindex, nofollow">
     
     <!-- Security Headers -->
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_SERVER['HTTP_X_REQUESTED_W
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     
     <!-- Preload critical assets -->
-    <link rel="preload" href="assets/css/corporate-auth.css" as="style">
+    <link rel="preload" href="assets/css/inventory-auth.css" as="style">
     <link rel="preload" href="assets/js/auth.js" as="script">
 </head>
 <body class="auth-page">
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_SERVER['HTTP_X_REQUESTED_W
             <!-- Header -->
             <div class="auth-header">
                 <div class="auth-logo">
-                    🏢
+                    📦
                 </div>
                 <h1 class="auth-title">Create Account</h1>
                 <p class="auth-subtitle">Join us today and get started</p>

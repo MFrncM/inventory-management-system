@@ -1,9 +1,9 @@
 <?php
 /**
- * Corporate Inventory Dashboard
+ * Inventory Dashboard
  * Professional inventory management system
  * 
- * @author Your Company
+ * @author Inventory System
  * @version 1.0.0
  */
 
@@ -138,7 +138,7 @@ function getStockStatus($current, $min) {
     <nav class="navbar navbar-expand-lg inventory-nav">
         <div class="container">
             <a class="navbar-brand" href="dashboard.php">
-                <i class="fas fa-boxes me-2"></i>Corporate Inventory System
+                <i class="fas fa-boxes me-2"></i>Inventory System
             </a>
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -336,12 +336,18 @@ function getStockStatus($current, $min) {
                             <td><span class="badge <?php echo $status['class']; ?>"><?php echo $status['label']; ?></span></td>
                             <td>
                                 <div class="action-buttons">
-                                    <a href="products.php?action=edit&id=<?php echo $product['id']; ?>" class="btn btn-sm btn-outline-primary">
+                                    <button class="btn btn-sm btn-info" onclick="viewProduct(<?php echo $product['id']; ?>)" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="editProduct(<?php echo $product['id']; ?>)" title="Edit Product">
                                         <i class="fas fa-edit"></i>
-                                    </a>
-                                    <a href="stock.php?action=add&product_id=<?php echo $product['id']; ?>" class="btn btn-sm btn-success">
-                                        <i class="fas fa-plus"></i> Stock
-                                    </a>
+                                    </button>
+                                    <button class="btn btn-sm btn-success" onclick="adjustStock(<?php echo $product['id']; ?>)" title="Stock In">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-warning" onclick="adjustStock(<?php echo $product['id']; ?>, 'OUT')" title="Stock Out">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
                                 </div>
                             </td>
                         </tr>
@@ -403,12 +409,18 @@ function getStockStatus($current, $min) {
                             <td><span class="badge <?php echo $status['class']; ?>"><?php echo $status['label']; ?></span></td>
                             <td>
                                 <div class="action-buttons">
-                                    <a href="products.php?action=view&id=<?php echo $product['id']; ?>" class="btn btn-sm btn-outline-secondary">
+                                    <button class="btn btn-sm btn-info" onclick="viewProduct(<?php echo $product['id']; ?>)" title="View Details">
                                         <i class="fas fa-eye"></i>
-                                    </a>
-                                    <a href="products.php?action=edit&id=<?php echo $product['id']; ?>" class="btn btn-sm btn-outline-primary">
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="editProduct(<?php echo $product['id']; ?>)" title="Edit Product">
                                         <i class="fas fa-edit"></i>
-                                    </a>
+                                    </button>
+                                    <button class="btn btn-sm btn-success" onclick="adjustStock(<?php echo $product['id']; ?>)" title="Stock In">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-warning" onclick="adjustStock(<?php echo $product['id']; ?>, 'OUT')" title="Stock Out">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
                                 </div>
                             </td>
                         </tr>
@@ -470,17 +482,12 @@ function getStockStatus($current, $min) {
                             <td><?php echo date('M j, Y g:i A', strtotime($movement['created_at'])); ?></td>
                             <td>
                                 <div class="action-buttons">
-                                    <button class="btn btn-sm btn-outline-info stock-movement-view" data-id="<?php echo $movement['id'] ?? 0; ?>" title="View Details">
+                                    <button class="btn btn-sm btn-outline-secondary stock-movement-view" data-id="<?php echo $movement['id'] ?? 0; ?>" title="View Details">
                                         <i class="fas fa-eye"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-secondary stock-movement-note" data-id="<?php echo $movement['id'] ?? 0; ?>" title="Add Note">
-                                        <i class="fas fa-sticky-note"></i>
+                                    <button class="btn btn-sm btn-outline-primary stock-movement-note" data-id="<?php echo $movement['id'] ?? 0; ?>" title="Add Note">
+                                        <i class="fas fa-edit"></i>
                                     </button>
-                                    <?php if (($movement['movement_type'] ?? '') !== 'ADJUSTMENT'): ?>
-                                    <button class="btn btn-sm btn-outline-warning stock-movement-reverse" data-id="<?php echo $movement['id'] ?? 0; ?>" title="Reverse Movement">
-                                        <i class="fas fa-undo"></i>
-                                    </button>
-                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>
@@ -498,6 +505,7 @@ function getStockStatus($current, $min) {
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
     <script src="assets/js/notifications.js"></script>
+    <script src="assets/js/products.js"></script>
     
     <script>
         // Auto-refresh dashboard data every 5 minutes

@@ -1,5 +1,5 @@
 /**
- * Notification System for Corporate Inventory System
+ * Notification System for Inventory System
  * Provides toast notifications and alerts for various system messages
  */
 

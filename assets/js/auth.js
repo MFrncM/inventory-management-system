@@ -1,5 +1,5 @@
 /**
- * Corporate Authentication System - JavaScript
+ * Inventory System - JavaScript
  * Version 1.0.0
  * Client-side validation, AJAX handling, and user interactions
  */

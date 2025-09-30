@@ -1,9 +1,9 @@
 <?php
 /**
  * Edit Profile Page
- * Corporate Authentication System
+ * Inventory System
  * 
- * @author Your Company
+ * @author Inventory System
  * @version 1.0.0
  */
 
@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Edit Profile - <?php echo APP_NAME; ?></title>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/corporate-auth.css">
+    <link rel="stylesheet" href="assets/css/inventory-auth.css">
     
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">

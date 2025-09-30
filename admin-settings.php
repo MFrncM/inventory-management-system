@@ -1,9 +1,9 @@
 <?php
 /**
  * Admin System Settings Page
- * Corporate Inventory System
+ * Inventory System
  * 
- * @author Your Company
+ * @author Inventory System
  * @version 1.0.0
  */
 
@@ -51,7 +51,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System Settings - Corporate Inventory System</title>
+    <title>System Settings - Inventory System</title>
     
     <!-- Stylesheets -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -63,7 +63,7 @@ try {
     <nav class="navbar navbar-expand-lg inventory-nav">
         <div class="container">
             <a class="navbar-brand" href="dashboard.php">
-                <i class="fas fa-boxes me-2"></i>Corporate Inventory System
+                <i class="fas fa-boxes me-2"></i>Inventory System
             </a>
             
             <div class="collapse navbar-collapse">
@@ -120,20 +120,18 @@ try {
         </div>
     </nav>
 
-    <!-- Dashboard Header -->
-    <div class="dashboard-header">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-12">
-                    <h1 class="dashboard-title fade-in">System Settings</h1>
-                    <p class="dashboard-subtitle">System configuration and information</p>
-                </div>
+    <!-- Page Header -->
+    <div class="container-fluid">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">System Settings</h1>
+                <p class="page-subtitle">System configuration and information</p>
             </div>
         </div>
     </div>
 
     <!-- Main Content -->
-    <div class="container">
+    <div class="container mt-4">
         <!-- System Information -->
         <div class="data-table-container slide-up">
             <div class="table-header">

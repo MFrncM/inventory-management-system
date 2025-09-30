@@ -1,9 +1,9 @@
 <?php
 /**
  * Account Activity Page
- * Corporate Authentication System
+ * Inventory System
  * 
- * @author Your Company
+ * @author Inventory System
  * @version 1.0.0
  */
 
@@ -114,7 +114,7 @@ function formatTimeAgo($datetime) {
     <title>Account Activity - <?php echo APP_NAME; ?></title>
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="assets/css/corporate-auth.css">
+    <link rel="stylesheet" href="assets/css/inventory-auth.css">
     
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
